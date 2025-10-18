@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travila - Your Ultimate Travel Partner</title>
+    
+    <!-- Compiled Tailwind CSS -->
+    <link href="dist/output.css" rel="stylesheet">
+
+    <!-- SwiperJS for Sliders -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- Google Fonts (Poppins) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+
+    <!-- =========== HEADER =========== -->
+    <header class="bg-white shadow-md fixed top-0 left-0 w-full z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-bold text-gray-800 flex items-center">
+                 <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-primary-yellow mr-2" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M10.894 2.553a1 1 0 00-1.789 0l-2 3.5a1 1 0 00.894 1.447h4a1 1 0 00.894-1.447l-2-3.5zM10 12a1 1 0 100 2h.01a1 1 0 100-2H10z" />
+                  <path fill-rule="evenodd" d="M2 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V5zm3 1h10a1 1 0 011 1v7a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1z" clip-rule="evenodd" />
+                </svg>
+                Travila
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex items-center space-x-6">
+                <a href="#" class="text-gray-600 hover:text-primary-yellow transition">Home</a>
+                <div class="relative dropdown">
+                    <button class="dropdown-toggle text-gray-600 hover:text-primary-yellow transition flex items-center">
+                        Tours <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="dropdown-menu hidden absolute bg-white shadow-lg rounded-lg mt-2 py-2 w-48">
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Tour List</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Tour Details</a>
+                    </div>
+                </div>
+                <a href="#" class="text-gray-600 hover:text-primary-yellow transition">Destinations</a>
+                <a href="#" class="text-gray-600 hover:text-primary-yellow transition">Activities</a>
+                <a href="#" class="text-gray-600 hover:text-primary-yellow transition">Hotel</a>
+                <a href="#" class="text-gray-600 hover:text-primary-yellow transition">Rental</a>
+                <a href="#" class="text-gray-600 hover:text-primary-yellow transition">Tickets</a>
+                <div class="relative dropdown">
+                    <button class="dropdown-toggle text-gray-600 hover:text-primary-yellow transition flex items-center">
+                        Pages <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="dropdown-menu hidden absolute bg-white shadow-lg rounded-lg mt-2 py-2 w-48">
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">About Us</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Contact</a>
+                    </div>
+                </div>
+                 <a href="#news" class="text-gray-600 hover:text-primary-yellow transition">Blog</a>
+                <a href="#" class="text-gray-600 hover:text-primary-yellow transition">Contact</a>
+            </div>
+
+            <!-- Right side controls -->
+            <div class="hidden lg:flex items-center space-x-4">
+                 <div class="relative dropdown">
+                    <button class="dropdown-toggle text-gray-600 hover:text-primary-yellow transition flex items-center">
+                        EN <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="dropdown-menu hidden absolute bg-white shadow-lg rounded-lg mt-2 py-2 w-24 right-0">
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">ES</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">FR</a>
+                    </div>
+                </div>
+                <div class="relative dropdown">
+                    <button class="dropdown-toggle text-gray-600 hover:text-primary-yellow transition flex items-center">
+                        USD <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                     <div class="dropdown-menu hidden absolute bg-white shadow-lg rounded-lg mt-2 py-2 w-24 right-0">
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">EUR</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">GBP</a>
+                    </div>
+                </div>
+                <button class="bg-primary-yellow text-black font-semibold py-2 px-6 rounded-lg hover:bg-yellow-400 transition">Sign In</button>
+                <button class="p-2 border rounded-lg hover:bg-gray-100">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <div class="lg:hidden">
+                <button id="menu-btn" class="text-gray-800 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white py-4">
+            <a href="#" class="block text-center py-2 text-gray-600 hover:bg-gray-100">Home</a>
+            <a href="#tours" class="block text-center py-2 text-gray-600 hover:bg-gray-100">Tours</a>
+            <a href="#" class="block text-center py-2 text-gray-600 hover:bg-gray-100">Destinations</a>
+            <a href="#news" class="block text-center py-2 text-gray-600 hover:bg-gray-100">Blog</a>
+            <a href="#" class="block text-center py-2 text-gray-600 hover:bg-gray-100">Contact</a>
+             <div class="mt-4 text-center">
+                <button class="bg-primary-yellow text-black font-semibold py-2 px-6 rounded-lg hover:bg-yellow-400 transition">Sign In</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-20">
+        <!-- =========== HERO SECTION WITH SLIDER =========== -->
+        <section class="relative bg-white pt-0 pb-0 overflow-hidden h-screen lg:h-[600px] flex items-center">
+            <!-- Hero Slider -->
+            <div class="swiper heroSlider w-full h-full absolute inset-0">
+                <div class="swiper-wrapper">
+                    <!-- Slide 1 -->
+                    <div class="swiper-slide">
+                        <div class="relative w-full h-full">
+                            <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=2070&auto=format&fit=crop" alt="Beach Destination" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black bg-opacity-30"></div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="swiper-slide">
+                        <div class="relative w-full h-full">
+                            <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=2070&auto=format&fit=crop" alt="Mountain Adventure" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black bg-opacity-30"></div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="swiper-slide">
+                        <div class="relative w-full h-full">
+                            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=2070&auto=format&fit=crop" alt="City Exploration" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black bg-opacity-30"></div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 4 -->
+                    <div class="swiper-slide">
+                        <div class="relative w-full h-full">
+                            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2070&auto=format&fit=crop" alt="Coastal Beauty" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black bg-opacity-30"></div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 5 -->
+                    <div class="swiper-slide">
+                        <div class="relative w-full h-full">
+                            <img src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?q=80&w=2070&auto=format&fit=crop" alt="Cultural Experience" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black bg-opacity-30"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation buttons -->
+                <div class="swiper-button-prev hero-prev !left-4 !w-12 !h-12 bg-white bg-opacity-80 hover:bg-opacity-100 rounded-full transition !after:text-black"></div>
+                <div class="swiper-button-next hero-next !right-4 !w-12 !h-12 bg-white bg-opacity-80 hover:bg-opacity-100 rounded-full transition !after:text-black"></div>
+
+                <!-- Pagination -->
+                <div class="swiper-pagination hero-pagination !bottom-8 swiper-pagination-bullets !flex !justify-center gap-2">
+                </div>
+            </div>
+
+            <!-- Content Overlay -->
+            <div class="absolute inset-0 flex items-center justify-center z-10">
+                <div class="container mx-auto px-6 relative z-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <!-- Left Column: Content -->
+                        <div class="text-center lg:text-left">
+                            <div class="inline-flex items-center bg-primary-yellow text-black font-semibold px-4 py-2 rounded-full text-sm mb-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM4.332 8.027a6.012 6.012 0 011.912-2.706C6.512 5.73 6.974 6 7.5 6A1.5 1.5 0 019 7.5V8a2 2 0 004 0 2 2 0 011.528-1.973 6.012 6.012 0 011.912 2.706C16.27 9.34 16 10.184 16 11c0 .878-.104 1.725-.298 2.546l-1.454-1.454A3.993 3.993 0 0013 9.5a3.993 3.993 0 00-1.454-3.046L10 7.939 8.546 9.393A3.993 3.993 0 007 12.5a3.993 3.993 0 001.046 2.546L6.598 16.5A6.012 6.012 0 014 11c0-.816.27-1.66.732-2.268zM12 12a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+                                </svg>
+                                Explore the World
+                            </div>
+                            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-4 drop-shadow-lg">Unveil the Beauty of the World Every Day</h1>
+                            <p class="text-white text-lg mb-6 drop-shadow-md">Travel Without Limits. Browse, Book, Explore.</p>
+                            
+                            <div class="flex justify-center lg:justify-start items-center space-x-4 mb-8">
+                                <div class="flex items-center">
+                                    <svg class="w-5 h-5 text-yellow-300" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                    <svg class="w-5 h-5 text-yellow-300" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                    <svg class="w-5 h-5 text-yellow-300" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                    <svg class="w-5 h-5 text-yellow-300" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                    <svg class="w-5 h-5 text-yellow-300" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                </div>
+                                <div class="font-semibold text-white">5.0 Stars</div>
+                                <div class="text-white text-opacity-80">85k reviews</div>
+                            </div>
+
+                            <!-- Search Form -->
+                            <div class="bg-white p-4 rounded-xl shadow-lg">
+                                <div id="booking-tabs" class="flex border-b mb-4">
+                                    <button class="booking-tab active-tab flex-1 py-2 px-4 text-sm font-semibold text-gray-800 border-b-2 border-primary-yellow">Tours</button>
+                                    <button class="booking-tab flex-1 py-2 px-4 text-sm font-semibold text-gray-500 border-b-2 border-transparent">Hotels</button>
+                                    <button class="booking-tab flex-1 py-2 px-4 text-sm font-semibold text-gray-500 border-b-2 border-transparent">Tickets</button>
+                                    <button class="booking-tab flex-1 py-2 px-4 text-sm font-semibold text-gray-500 border-b-2 border-transparent">Rental</button>
+                                    <button class="booking-tab flex-1 py-2 px-4 text-sm font-semibold text-gray-500 border-b-2 border-transparent">Activities</button>
+                                </div>
+                                <form class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                                    <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div>
+                                            <label for="location" class="text-xs text-gray-400">Location</label>
+                                            <input type="text" id="location" value="New York, USA" class="w-full font-semibold text-gray-800 border-none p-0 focus:ring-0">
+                                        </div>
+                                        <div>
+                                            <label for="check-in" class="text-xs text-gray-400">Check In</label>
+                                            <input type="text" id="check-in" value="02 January 2024" class="w-full font-semibold text-gray-800 border-none p-0 focus:ring-0">
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="bg-gray-800 text-white font-semibold rounded-lg w-full h-14 flex items-center justify-center hover:bg-gray-700 transition">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                                          <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
+                                        </svg>
+                                        Search
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Info Card (Hidden on small screens) -->
+                        <div class="relative hidden lg:block">
+                            <div class="bg-white p-4 rounded-lg shadow-xl flex items-center space-x-3 max-w-sm mx-auto">
+                                <div class="bg-red-100 p-3 rounded-full flex-shrink-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-red-500" viewBox="0 0 20 20" fill="currentColor">
+                                      <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.518.759a11.03 11.03 0 004.28 4.28l.759-1.518a1 1 0 011.06-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Hotline Booking</p>
+                                    <p class="font-bold text-gray-800">1-800-222-8888</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========== PAYMENT PARTNERS SECTION =========== -->
+        <section class="py-8 bg-white">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="flex flex-wrap justify-center lg:justify-between items-center gap-x-8 gap-y-4">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/PayPal.svg" alt="PayPal" class="h-6 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Stripe_Logo%2C_revised_2016.svg" alt="Stripe" class="h-6 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/48/Payoneer_logo.svg" alt="Payoneer" class="h-5 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa" class="h-8 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c5/Square_Cash_app_logo.svg" alt="Cash App" class="h-8 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c9/Bitcoin.svg" alt="Bitcoin" class="h-7 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Discover_Card_logo.svg/1280px-Discover_Card_logo.svg.png" alt="Discover" class="h-5 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition">
+                </div>
+            </div>
+        </section>
+
+        <!-- =========== POPULAR DESTINATIONS SLIDER =========== -->
+        <section id="popular-destinations" class="py-20 bg-white">
+            <div class="max-w-6xl mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center mb-2">Popular Destinations</h2>
+                <p class="text-center text-gray-500 mb-12">Navigate the Globe with Confidence</p>
+                <div class="relative group">
+                    <div class="swiper popular-destinations-slider">
+                        <div id="popular-destinations-container" class="swiper-wrapper">
+                            <!-- Destination slides will be dynamically inserted here -->
+                        </div>
+                    </div>
+                    <!-- Left Navigation Button -->
+                    <div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-16 lg:-translate-x-24 z-40">
+                        <div class="swiper-button-prev-dest absolute left-0 top-1/2 -translate-y-1/2 w-12 h-12 bg-gray-900 text-white rounded-full flex items-center justify-center cursor-pointer hover:bg-gray-800 transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                        </div>
+                    </div>
+                    <!-- Right Navigation Button -->
+                    <div class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-16 lg:translate-x-24 z-40">
+                        <div class="swiper-button-next-dest absolute right-0 top-1/2 -translate-y-1/2 w-12 h-12 bg-gray-900 text-white rounded-full flex items-center justify-center cursor-pointer hover:bg-gray-800 transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========== OUR FEATURED TOURS SECTION =========== -->
+        <section id="tours" class="py-20 bg-gray-100">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="flex items-center justify-between mb-12 gap-8">
+                    <div>
+                        <h2 class="text-4xl font-bold">Our Featured Tours</h2>
+                        <p class="text-lg bg-gradient-to-r from-primary-yellow to-orange-500 bg-clip-text text-transparent font-semibold mt-2">✨ Favorite destinations based on customer reviews</p>
+                    </div>
+                    <div class="flex items-center gap-4 flex-nowrap overflow-x-auto pb-2">
+                        <button class="filter-button bg-white border-2 border-gray-300 text-gray-800 px-5 py-2 rounded-lg font-medium hover:border-primary-yellow hover:bg-yellow-50 transition duration-300 shadow-md whitespace-nowrap">Categories</button>
+                        <button class="filter-button bg-white border-2 border-gray-300 text-gray-800 px-5 py-2 rounded-lg font-medium hover:border-primary-yellow hover:bg-yellow-50 transition duration-300 shadow-md whitespace-nowrap">Duration</button>
+                        <button class="filter-button bg-white border-2 border-gray-300 text-gray-800 px-5 py-2 rounded-lg font-medium hover:border-primary-yellow hover:bg-yellow-50 transition duration-300 shadow-md whitespace-nowrap">Review / Rating</button>
+                        <button class="filter-button bg-white border-2 border-gray-300 text-gray-800 px-5 py-2 rounded-lg font-medium hover:border-primary-yellow hover:bg-yellow-50 transition duration-300 shadow-md whitespace-nowrap">Price range</button>
+                    </div>
+                </div>
+
+                <div id="featured-tours-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Tour cards will be dynamically inserted here -->
+                </div>
+
+                <div class="text-center mt-12">
+                    <button id="load-more-tours" class="bg-gray-800 text-white font-semibold py-3 px-8 rounded-lg hover:bg-gray-700 transition">Load More Tours</button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- =========== LIMITED OFFERS SECTION =========== -->
+        <section id="limited-offers" class="py-20 bg-gray-100">
+            <div class="max-w-6xl mx-auto px-6">
+                <div id="limited-offers-container" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Offer cards will be dynamically inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =========== HOW IT WORKS SECTION =========== -->
+        <section id="how-it-works" class="py-20 bg-white relative overflow-hidden">
+             <div class="max-w-6xl mx-auto px-6 relative z-10">
+                <div class="text-center mb-16">
+                     <h2 class="text-4xl font-bold">How It Work?</h2>
+                     <p class="text-gray-500 mt-2">Competitive fares for your route-specific searches.</p>
+                </div>
+                <!-- Dashed Line Background -->
+                <div class="absolute top-1/2 left-0 w-full h-full hidden lg:block">
+                     <svg width="100%" height="100%" viewBox="0 0 1200 400" preserveAspectRatio="none">
+                        <path d="M-50,200 C200,50 400,350 600,200 C800,50 1000,350 1250,200" stroke="#d1d5db" stroke-width="2" fill="none" stroke-dasharray="10,10" />
+                    </svg>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <!-- Left Image Composition -->
+                    <div class="relative h-96">
+                        <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=1887&auto=format&fit=crop" alt="Beautiful travel destination landscape" class="absolute top-0 left-0 w-4/5 h-auto rounded-2xl shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?q=80&w=1887&auto=format&fit=crop" alt="Travel planning and booking" class="absolute bottom-0 right-0 w-3/5 h-auto rounded-2xl shadow-xl border-4 border-white">
+                        <div class="absolute bottom-0 left-0 -mb-8 -ml-8">
+                            <svg width="200" height="150" viewBox="0 0 200 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Suitcase -->
+                                <rect x="20" y="40" width="60" height="50" rx="6" fill="#FF6B6B" opacity="0.85"/>
+                                <rect x="23" y="43" width="54" height="44" rx="4" fill="#FF8787"/>
+                                <!-- Handle -->
+                                <path d="M 35 40 Q 35 25 50 25 Q 65 25 65 40" stroke="#FF6B6B" stroke-width="2.5" fill="none"/>
+                                <!-- Passport -->
+                                <rect x="100" y="35" width="35" height="45" rx="2" fill="#4169E1"/>
+                                <line x1="108" y1="55" x2="127" y2="55" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="2"/>
+                                <!-- Ticket -->
+                                <rect x="145" y="55" width="40" height="22" fill="#FFA500"/>
+                                <line x1="150" y1="66" x2="180" y2="66" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="2"/>
+                                <!-- Camera lens -->
+                                <circle cx="45" cy="110" r="10" fill="#FFD700" stroke="#FFA500" stroke-width="1.5"/>
+                                <circle cx="45" cy="110" r="5" fill="#333"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <!-- Right Steps -->
+                    <div class="space-y-8">
+                        <!-- Step 1 -->
+                        <div class="flex items-start space-x-6 p-6 rounded-2xl bg-red-50 border border-red-100">
+                            <div class="flex-shrink-0 bg-white text-red-500 rounded-lg p-3 shadow-md">
+                               <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 16.382V5.618a1 1 0 00-1.447-.894L15 7m0 10V7m0 10L9 7" /></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold">Find Your Destination</h3>
+                                <p class="text-gray-500 mt-1 text-sm">Choose your destination based on weather, activities, and budget. Check travel advisories, visa requirements, and safety concerns.</p>
+                                <a href="#" class="text-blue-600 font-semibold mt-2 inline-block text-sm">Learn More &rarr;</a>
+                            </div>
+                        </div>
+                         <!-- Step 2 -->
+                        <div class="flex items-start space-x-6 p-6 rounded-2xl bg-blue-50 border border-blue-100">
+                            <div class="flex-shrink-0 bg-white text-blue-500 rounded-lg p-3 shadow-md">
+                               <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 002 2h14a2 2 0 002-2V7a2 2 0 00-2-2H5z" /></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold">Book a Ticket</h3>
+                                <p class="text-gray-500 mt-1 text-sm">Choose reputable platforms or book directly. Read reviews and understand cancellation policies.</p>
+                                <a href="#" class="text-blue-600 font-semibold mt-2 inline-block text-sm">Learn More &rarr;</a>
+                            </div>
+                        </div>
+                         <!-- Step 3 -->
+                        <div class="flex items-start space-x-6 p-6 rounded-2xl bg-indigo-50 border border-indigo-100">
+                            <div class="flex-shrink-0 bg-white text-indigo-500 rounded-lg p-3 shadow-md">
+                              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" /></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold">Pay and Go</h3>
+                                <p class="text-gray-500 mt-1 text-sm">Ensure secure transactions. Save and print confirmation emails. Consider travel insurance for unforeseen events.</p>
+                                <a href="#" class="text-blue-600 font-semibold mt-2 inline-block text-sm">Learn More &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =========== TESTIMONIALS SLIDER SECTION =========== -->
+        <section id="testimonials" class="py-20 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 relative overflow-hidden">
+            <div class="absolute top-10 right-0">
+                <svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M199.5 54C199.5 106.887 152.887 153.5 100 153.5C47.1132 153.5 0.5 106.887 0.5 54" stroke="#D1FAE5" stroke-width="2" stroke-dasharray="6 6"/>
+                    <path d="M141.5 54C141.5 76.9213 122.921 95.5 100 95.5C77.0787 95.5 58.5 76.9213 58.5 54" stroke="#D1FAE5" stroke-width="2" stroke-dasharray="6 6"/>
+                    <path d="M190.5 54L190.5 35" stroke="#34D399" stroke-width="2"/>
+                    <path d="M181 44.5L199.5 44.5" stroke="#34D399" stroke-width="2"/>
+                </svg>
+            </div>
+             <div class="absolute bottom-0 left-0">
+                <svg width="400" height="300" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-72 h-auto -ml-8">
+                    <!-- Suitcase -->
+                    <rect x="50" y="100" width="120" height="100" rx="10" fill="#FF6B6B" opacity="0.8"/>
+                    <rect x="55" y="105" width="110" height="90" rx="8" fill="#FF8787"/>
+                    <!-- Handle -->
+                    <path d="M 80 100 Q 80 70 110 70 Q 140 70 140 100" stroke="#FF6B6B" stroke-width="4" fill="none"/>
+                    <!-- Details -->
+                    <circle cx="75" cy="140" r="4" fill="#FFFFFF"/>
+                    <circle cx="135" cy="140" r="4" fill="#FFFFFF"/>
+                    <!-- Passport -->
+                    <rect x="200" y="80" width="60" height="80" rx="4" fill="#4169E1"/>
+                    <rect x="204" y="84" width="52" height="72" rx="2" fill="#6495ED"/>
+                    <!-- Ticket -->
+                    <rect x="280" y="120" width="70" height="40" fill="#FFA500"/>
+                    <line x1="285" y1="140" x2="345" y2="140" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="4"/>
+                    <!-- Plane icon -->
+                    <path d="M 320 160 L 360 180 L 320 190 Q 300 185 320 160" fill="#FFD700"/>
+                </svg>
+             </div>
+
+            <div class="max-w-6xl mx-auto px-6 relative z-10">
+                <div class="flex flex-col md:flex-row justify-between items-center mb-12">
+                    <div class="text-center md:text-left">
+                        <h2 class="text-4xl font-bold">They Love Travila</h2>
+                        <p class="text-gray-500 mt-2">What our clients are saying about us?</p>
+                    </div>
+                    <div class="flex space-x-2 mt-4 md:mt-0">
+                        <button class="swiper-button-prev-testimonial">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                        </button>
+                         <button class="swiper-button-next-testimonial">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="swiper testimonials-slider">
+                    <div id="testimonials-container" class="swiper-wrapper">
+                        <!-- Testimonial cards will be dynamically inserted here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========== DISCOVER DREAM DESTINATIONS SECTION =========== -->
+        <section class="py-16 lg:py-20 bg-white relative overflow-hidden">
+            <!-- Decorative Background Elements -->
+            <div class="absolute top-0 right-0 w-96 h-96 bg-blue-50 rounded-full opacity-40 blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 w-80 h-80 bg-yellow-50 rounded-full opacity-40 blur-3xl"></div>
+
+            <div class="max-w-6xl mx-auto px-6 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-start lg:items-center min-h-screen lg:min-h-auto">
+                    <!-- Left Content -->
+                    <div class="py-8 lg:py-0">
+                        <span class="inline-block text-primary-yellow font-semibold text-sm bg-yellow-50 px-4 py-2 rounded-full mb-4">Easy payment</span>
+                        <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight mb-8">Discover Dream<br>Destinations with Ease</h2>
+                        
+                        <ul class="space-y-4 mb-10">
+                            <li class="flex items-start space-x-3">
+                                <svg class="w-6 h-6 text-green-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                                <span class="text-gray-700 font-medium">Security Assurance</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <svg class="w-6 h-6 text-green-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                                <span class="text-gray-700 font-medium">Customer Support</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <svg class="w-6 h-6 text-green-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                                <span class="text-gray-700 font-medium">Transparent Policies</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <svg class="w-6 h-6 text-green-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                                <span class="text-gray-700 font-medium">Reputable Affiliations</span>
+                            </li>
+                        </ul>
+
+                        <!-- Payment Methods -->
+                        <div class="pt-8 border-t border-gray-200">
+                            <p class="text-gray-600 text-sm mb-6 font-semibold uppercase tracking-wide">Trusted Payment Partners</p>
+                            <div class="flex flex-wrap items-center gap-6">
+                                <img src="https://www.paypalobjects.com/webstatic/mktg/logo/pp_cc_mark_37x23.jpg" alt="PayPal" class="h-6 opacity-100 grayscale-0">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Stripe_Logo%2C_revised_2016.svg" alt="Stripe" class="h-6 opacity-100 grayscale-0">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa" class="h-7 opacity-100 grayscale-0">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c5/Square_Cash_app_logo.svg" alt="Cash App" class="h-7 opacity-100 grayscale-0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Content - Images & Testimonial Card -->
+                    <div class="relative h-96 md:h-[500px] lg:h-[600px] w-full">
+                        <!-- Main Beach Image -->
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=800&auto=format&fit=crop" alt="Dream beach destination" class="w-full h-full object-cover rounded-3xl shadow-2xl">
+                        
+                        <!-- Video Play Button -->
+                        <div class="absolute inset-0 flex items-center justify-center rounded-3xl">
+                            <div class="bg-white p-5 rounded-full shadow-xl cursor-pointer">
+                                <svg class="w-8 h-8 text-primary-yellow" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"></path></svg>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial Card -->
+                        <div class="absolute -bottom-24 left-4 md:left-8 bg-white p-6 rounded-2xl shadow-2xl max-w-xs z-20 border border-gray-100">
+                            <div class="flex items-center mb-4">
+                                <img src="https://i.pravatar.cc/150?img=10" alt="User" class="w-12 h-12 rounded-full object-cover mr-4 border-3 border-primary-yellow shadow-md">
+                                <div>
+                                    <p class="font-semibold text-sm text-gray-800">Sophia Moore</p>
+                                    <p class="text-xs text-gray-500 font-medium">Traveler</p>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-4 leading-relaxed">Exceptional service, incredible experiences.</p>
+                            <div class="flex gap-1 text-primary-yellow">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            </div>
+                        </div>
+
+                        <!-- Small Beverage Image -->
+                        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?q=80&w=400&auto=format&fit=crop" alt="Tropical drink" class="absolute bottom-0 right-0 w-28 md:w-32 h-auto rounded-2xl shadow-xl border-4 border-white hover:shadow-2xl transition-shadow duration-300">
+
+                        <!-- Decorative Dots -->
+                        <div class="absolute -top-8 right-0 w-28 h-28 pointer-events-none">
+                            <div class="grid grid-cols-6 gap-2 p-4">
+                                <div class="w-3 h-3 bg-primary-yellow rounded-full opacity-60"></div>
+                                <div class="w-3 h-3 bg-primary-yellow rounded-full opacity-60"></div>
+                                <div class="w-3 h-3 bg-primary-yellow rounded-full opacity-60"></div>
+                                <div class="w-3 h-3 bg-primary-yellow rounded-full opacity-60"></div>
+                                <div class="w-3 h-3 bg-primary-yellow rounded-full opacity-60"></div>
+                                <div class="w-3 h-3 bg-primary-yellow rounded-full opacity-60"></div>
+                                <div class="w-3 h-3 bg-primary-yellow rounded-full opacity-60"></div>
+                                <div class="w-3 h-3 bg-primary-yellow rounded-full opacity-60"></div>
+                                <div class="w-3 h-3 bg-primary-yellow rounded-full opacity-60"></div>
+                                <div class="w-3 h-3 bg-primary-yellow rounded-full opacity-60"></div>
+                                <div class="w-3 h-3 bg-primary-yellow rounded-full opacity-60"></div>
+                                <div class="w-3 h-3 bg-primary-yellow rounded-full opacity-60"></div>
+                                <div class="w-3 h-3 bg-primary-yellow rounded-full opacity-60"></div>
+                                <div class="w-3 h-3 bg-primary-yellow rounded-full opacity-60"></div>
+                                <div class="w-3 h-3 bg-primary-yellow rounded-full opacity-60"></div>
+                                <div class="w-3 h-3 bg-primary-yellow rounded-full opacity-60"></div>
+                                <div class="w-3 h-3 bg-primary-yellow rounded-full opacity-60 hover:opacity-100 transition"></div>
+                                <div class="w-3 h-3 bg-primary-yellow rounded-full opacity-60 hover:opacity-100 transition"></div>
+                                <div class="w-3 h-3 bg-primary-yellow rounded-full opacity-60 hover:opacity-100 transition"></div>
+                                <div class="w-3 h-3 bg-primary-yellow rounded-full opacity-60 hover:opacity-100 transition"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Spacing for testimonial card overflow -->
+                <div class="h-32 lg:h-0"></div>
+            </div>
+        </section>
+
+        <!-- =========== POPULAR SPOTS SECTION =========== -->
+        <section class="py-20 bg-white relative overflow-hidden">
+            <div class="max-w-6xl mx-auto px-6 relative z-10">
+                <div class="flex items-center justify-between mb-12 gap-8">
+                    <div>
+                        <h2 class="text-4xl font-bold text-gray-900">Popular Spots</h2>
+                        <p class="text-gray-600 text-sm mt-2">Dare to live the lift you've always wanted</p>
+                    </div>
+                    <div class="flex items-center gap-4 flex-nowrap overflow-x-auto pb-2">
+                        <button class="filter-button bg-white border-2 border-gray-300 text-gray-800 px-5 py-2 rounded-lg font-medium hover:border-primary-yellow hover:bg-yellow-50 transition duration-300 shadow-md whitespace-nowrap">Categories</button>
+                        <button class="filter-button bg-white border-2 border-gray-300 text-gray-800 px-5 py-2 rounded-lg font-medium hover:border-primary-yellow hover:bg-yellow-50 transition duration-300 shadow-md whitespace-nowrap">Duration</button>
+                        <button class="filter-button bg-white border-2 border-gray-300 text-gray-800 px-5 py-2 rounded-lg font-medium hover:border-primary-yellow hover:bg-yellow-50 transition duration-300 shadow-md whitespace-nowrap">Review / Rating</button>
+                        <button class="filter-button bg-white border-2 border-gray-300 text-gray-800 px-5 py-2 rounded-lg font-medium hover:border-primary-yellow hover:bg-yellow-50 transition duration-300 shadow-md whitespace-nowrap">Price range</button>
+                    </div>
+                </div>
+
+                <!-- Grid for Cards -->
+                <div id="popular-spots-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Spots cards will be dynamically inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =========== NEWS & GUIDES SECTION (DYNAMIC + SEARCH) =========== -->
+        <section id="news" class="py-20 bg-white">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-12">
+                    <div>
+                        <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-2">News, Tips & Guides</h2>
+                        <p class="text-gray-600 text-lg">Favorite destinations based on customer reviews</p>
+                    </div>
+                    <a href="#" class="mt-6 md:mt-0 bg-black text-white font-semibold px-6 py-3 rounded-full hover:bg-gray-800 transition inline-flex items-center space-x-2">
+                        <span>View More</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                    </a>
+                </div>
+
+                <div id="news-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- News cards will be dynamically inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =========== APP DOWNLOAD SECTION =========== -->
+        <section class="py-20 bg-red-50 relative overflow-hidden">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <!-- Left Content -->
+                    <div>
+                        <span class="inline-block text-primary-yellow font-semibold text-sm bg-yellow-100 px-4 py-2 rounded-full mb-6">Install APP & Get discount code</span>
+                        <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-6 leading-tight">Discover Seamless<br>Travel with Travila</h2>
+                        <p class="text-gray-600 text-lg mb-8">Embark on a journey like never before with Travila – your ultimate travel companion.</p>
+                        
+                        <!-- Download Buttons -->
+                        <div class="flex flex-col sm:flex-row gap-4 mb-8">
+                            <a href="#" class="inline-flex items-center space-x-3 bg-black text-white px-6 py-3 rounded-lg hover:bg-gray-800 transition group">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.609 22.186A1.5 1.5 0 005.221 24h13.559c1.657 0 3-1.343 3-3V3c0-1.657-1.343-3-3-3H5.221a1.5 1.5 0 00-1.612 2.186L13.792 12 3.609 1.814z"/></svg>
+                                <div class="text-left">
+                                    <div class="text-xs text-gray-400">GET IT ON</div>
+                                    <div class="text-base font-semibold">Google Play</div>
+                                </div>
+                            </a>
+                            <a href="#" class="inline-flex items-center space-x-3 bg-black text-white px-6 py-3 rounded-lg hover:bg-gray-800 transition group">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 13.5c-.2-.3-.5-.5-.9-.5s-.7.2-.9.5c-.5.8-1.5 1.3-2.6 1.3s-2.1-.5-2.6-1.3c-.2-.3-.5-.5-.9-.5s-.7.2-.9.5c-1.1 1.7-3 2.8-5.1 2.8-3.3 0-6-2.7-6-6s2.7-6 6-6c2.1 0 4 1.1 5.1 2.8.2.3.5.5.9.5s.7-.2.9-.5c.5-.8 1.5-1.3 2.6-1.3s2.1.5 2.6 1.3c.2.3.5.5.9.5s.7-.2.9-.5c1.1-1.7 3-2.8 5.1-2.8 3.3 0 6 2.7 6 6s-2.7 6-6 6c-2.1 0-4-1.1-5.1-2.8z"/></svg>
+                                <div class="text-left">
+                                    <div class="text-xs text-gray-400">Download on the</div>
+                                    <div class="text-base font-semibold">App Store</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Content: Phone Mockup and Decorative Elements -->
+                    <div class="relative h-96 lg:h-[500px] flex items-center justify-center">
+                        <!-- Phone Mockup -->
+                        <div class="relative w-56 md:w-72">
+                            <!-- Phone Frame with Notch -->
+                            <div class="bg-black rounded-3xl p-3 shadow-2xl relative z-10" style="aspect-ratio: 9/16;">
+                                <!-- Phone Status Bar -->
+                                <div class="bg-black h-6 -mx-3 -mt-3 mb-2 rounded-t-2xl flex items-center justify-between px-4 text-white text-xs">
+                                    <span>9:41</span>
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+                                </div>
+                                
+                                <!-- Phone Screen Content -->
+                                <div class="bg-gradient-to-br from-blue-500 to-blue-700 rounded-2xl overflow-hidden h-full flex flex-col items-center justify-center p-6">
+                                    <!-- App Icon -->
+                                    <div class="w-20 h-20 bg-primary-yellow rounded-xl flex items-center justify-center mb-4 shadow-lg">
+                                        <svg class="w-12 h-12 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M10 2C5.58 2 2 5.58 2 10v10c0 .55.45 1 1 1h1v-4h16v4h1c.55 0 1-.45 1-1V10c0-4.42-3.58-8-8-8zm0 18H9v-4h2v4zm4 0h-2v-4h2v4zm4 0h-2v-4h2v4z"/></svg>
+                                    </div>
+                                    <p class="text-white text-center font-semibold text-sm">Travila App</p>
+                                    <p class="text-white/80 text-center text-xs mt-2">Your Travel Companion</p>
+                                </div>
+                            </div>
+
+                            <!-- Decorative Arrows -->
+                            <div class="absolute -bottom-16 -right-12 text-primary-yellow opacity-60 text-4xl font-bold whitespace-nowrap leading-none">
+                                »»»»»»»»
+                            </div>
+                            <div class="absolute -bottom-10 -right-6 text-primary-yellow opacity-40 text-3xl font-bold whitespace-nowrap leading-none">
+                                »»»»»»»
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========== FOOTER =========== -->
+    <footer class="bg-dark-bg text-white pt-16 pb-8">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+                <!-- Column 1: Brand & Contact -->
+                <div class="lg:col-span-2">
+                    <h3 class="text-2xl font-bold mb-4">Travila</h3>
+                    <p class="text-light-text mb-4 max-w-sm">Dive into local recommendations for a truly authentic experience.</p>
+                    <p class="text-light-text">Need help? Call us</p>
+                    <a href="tel:1-800-222-8888" class="text-primary-yellow text-lg font-bold">1-800-222-8888</a>
+                </div>
+
+                <!-- Column 2: Company -->
+                <div>
+                    <h4 class="font-semibold mb-4">Company</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-light-text hover:text-white">About Us</a></li>
+                        <li><a href="#" class="text-light-text hover:text-white">Community Blog</a></li>
+                        <li><a href="#" class="text-light-text hover:text-white">Jobs & Careers</a></li>
+                        <li><a href="#" class="text-light-text hover:text-white">Contact Us</a></li>
+                        <li><a href="#" class="text-light-text hover:text-white">Our Awards</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Services -->
+                 <div>
+                    <h4 class="font-semibold mb-4">Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-light-text hover:text-white">Tour Guide</a></li>
+                        <li><a href="#" class="text-light-text hover:text-white">Tour Booking</a></li>
+                        <li><a href="#" class="text-light-text hover:text-white">Hotel Booking</a></li>
+                        <li><a href="#" class="text-light-text hover:text-white">Ticket Booking</a></li>
+                        <li><a href="#" class="text-light-text hover:text-white">Rental Services</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Newsletter -->
+                <div>
+                    <h4 class="font-semibold mb-4">Newsletter</h4>
+                    <form id="newsletter-form" class="space-y-3">
+                        <input type="email" id="newsletter-email" placeholder="Enter your email" class="w-full bg-card-bg border border-gray-600 rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-primary-yellow" required>
+                        <button type="submit" class="w-full bg-primary-yellow text-black font-semibold py-2 rounded-lg hover:bg-yellow-400 transition">Subscribe</button>
+                    </form>
+                    <p id="newsletter-message" class="text-sm mt-2 h-4"></p>
+                </div>
+            </div>
+
+            <hr class="border-gray-700 my-8">
+
+            <div class="flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+                <p class="text-light-text text-sm">&copy; 2023 Travila Inc. All rights reserved.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <p class="text-light-text">Follow us</p>
+                    <a href="#" aria-label="Facebook"><svg class="w-6 h-6 text-light-text hover:text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg></a>
+                    <a href="#" aria-label="Twitter"><svg class="w-6 h-6 text-light-text hover:text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616v.064c0 2.298 1.634 4.212 3.793 4.649-.65.177-1.354.23-2.06.088.607 1.954 2.37 3.378 4.454 3.419-1.77 1.385-3.999 2.16-6.42 2.16-.42 0-.834-.024-1.24-.073 2.278 1.456 4.978 2.302 7.875 2.302 9.42 0 14.582-7.803 14.582-14.58 0-.222 0-.443-.015-.662A10.437 10.437 0 0024 4.557z"/></svg></a>
+                    <a href="#" aria-label="Instagram"><svg class="w-6 h-6 text-light-text hover:text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.012 3.584-.07 4.85c-.148 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.069-4.85.069s-3.584-.012-4.85-.07c-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.069-1.644-.069-4.849s.012-3.584.07-4.85c.149-3.225 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.85-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072s3.667-.014 4.947-.072c4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.947s-.014-3.667-.072-4.947c-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44 1.441-.645 1.441-1.44-.645-1.44-1.441-1.44z"/></svg></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="src/js/api.js"></script>
+    <script src="src/js/components.js"></script>
+</body>
+</html>
+

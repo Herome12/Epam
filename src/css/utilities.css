@@ -1,0 +1,239 @@
+/* Utilities and component styles to match the Travila layout image */
+
+@layer components {
+	/* Hero decorative shapes */
+	.hero-shape-1 {
+		position: absolute;
+		right: -6rem;
+		top: -4rem;
+		width: 34rem;
+		height: 34rem;
+		background: radial-gradient(circle at 30% 30%, #FFF7ED 0%, #FFF3E0 35%, transparent 60%);
+		border-radius: 50%;
+		filter: blur(0.4rem);
+		z-index: 0;
+	}
+
+	.hero-shape-2 {
+		position: absolute;
+		right: 2rem;
+		top: 6rem;
+		width: 18rem;
+		height: 18rem;
+		background: radial-gradient(circle at 40% 40%, #FFFAE6 0%, #FFF3E0 50%);
+		border-radius: 50%;
+		z-index: 0;
+		opacity: 0.95;
+	}
+
+	/* Card style used for featured tours and news */
+	.card-soft {
+		background: #ffffff;
+		border-radius: 1rem;
+		box-shadow: 0 8px 20px rgba(31,41,55,0.06);
+		border: 1px solid rgba(15,23,42,0.03);
+		overflow: hidden;
+	}
+
+	.card-image {
+		width: 100%;
+		height: 12rem;
+		object-fit: cover;
+		display: block;
+	}
+
+	.badge-pill {
+		display: inline-block;
+		background: #F8FAFC;
+		color: #0F172A;
+		padding: 0.35rem 0.75rem;
+		border-radius: 9999px;
+		font-weight: 600;
+		font-size: 0.75rem;
+		border: 1px solid rgba(15,23,42,0.04);
+	}
+
+	/* Rounded input/button style used in hero search */
+	.hero-search {
+		background: #ffffff;
+		border-radius: 9999px;
+		padding: 0.6rem 1rem;
+		box-shadow: 0 6px 18px rgba(31,41,55,0.06);
+		border: 1px solid rgba(15,23,42,0.04);
+	}
+
+	/* Section background helpers */
+	.section-light {
+		background: linear-gradient(180deg, #ffffff 0%, #FBFCFE 100%);
+	}
+
+	.section-cream {
+		background: #FFFBF5;
+	}
+
+	/* Testimonials carousel card */
+	.testimonial-card {
+		background: linear-gradient(180deg, #ffffff 0%, #FFFBF5 100%);
+		border-radius: 1rem;
+		padding: 1.25rem;
+		box-shadow: 0 6px 20px rgba(31,41,55,0.06);
+		border: 1px solid rgba(15,23,42,0.03);
+	}
+
+	/* Small global helpers */
+	.soft-rounded {
+		border-radius: 0.85rem;
+	}
+
+	.ghost-btn {
+		background: transparent;
+		border: 1px solid rgba(15,23,42,0.06);
+		padding: 0.5rem 1rem;
+		border-radius: 9999px;
+	}
+
+	.primary-pill {
+		background: #FFC107;
+		color: #000;
+		padding: 0.5rem 1.15rem;
+		border-radius: 9999px;
+		font-weight: 700;
+	}
+
+	/* Popular spots grid card */
+	.spot-card {
+		background: #E8FBFF;
+		border-radius: 0.85rem;
+		padding: 0.5rem;
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		box-shadow: 0 6px 18px rgba(14,165,233,0.06);
+		border: 1px solid rgba(2,132,199,0.06);
+	}
+}
+
+@layer utilities {
+	.text-subtle { color: #6B7280; }
+	.muted { color: #9CA3AF; }
+	.hero-height { height: 80vh; }
+	.card-pad { padding: 1rem; }
+}
+
+/* More targeted rules for elements present in the markup */
+/* Hero decorative shapes using pseudo elements on the slider */
+.hero-slider {
+	position: relative;
+	overflow: visible;
+}
+.hero-slider::before,
+.hero-slider::after {
+	content: '';
+	position: absolute;
+	border-radius: 50%;
+	pointer-events: none;
+	z-index: 0;
+}
+.hero-slider::before {
+	width: 520px;
+	height: 520px;
+	right: -120px;
+	top: -80px;
+	background: radial-gradient(circle at 30% 30%, #FFF7ED 0%, #FFF3E0 40%, transparent 65%);
+	filter: blur(6px);
+	opacity: 0.98;
+}
+.hero-slider::after {
+	width: 260px;
+	height: 260px;
+	right: 48px;
+	top: 120px;
+	background: radial-gradient(circle at 40% 40%, #FFFAE6 0%, #FFF3E0 55%);
+	opacity: 0.95;
+}
+
+/* Ensure hero textual content stacks above shapes */
+.hero-slider .container,
+.hero-slider .container * {
+	position: relative;
+	z-index: 10;
+}
+
+/* Hero heading sizes to match the screenshot */
+.hero-slider h1 {
+	font-size: 2.5rem; /* mobile */
+	line-height: 1.05;
+	font-weight: 800;
+}
+@media (min-width: 768px) {
+	.hero-slider h1 { font-size: 3.75rem; }
+}
+@media (min-width: 1024px) {
+	.hero-slider h1 { font-size: 4.5rem; }
+}
+
+/* Make primary CTA visually consistent */
+.primary-pill, .hero-slider .primary-pill {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	box-shadow: 0 8px 20px rgba(255,193,7,0.14);
+}
+
+/* Header smaller shadow and smoother background */
+.shadow-md { box-shadow: 0 6px 18px rgba(15,23,42,0.06) !important; }
+
+/* Featured tours grid tweaks */
+#featured-tours-container .card-soft {
+	transition: transform .18s ease, box-shadow .18s ease;
+}
+#featured-tours-container .card-soft:hover {
+	transform: translateY(-6px);
+	box-shadow: 0 16px 36px rgba(31,41,55,0.10);
+}
+
+/* News / tips cards smaller image crop */
+.news-card img, .card-soft .card-image {
+	border-radius: 0.65rem 0.65rem 0 0;
+}
+
+/* Footer subtle layout enhancements for the dark footer in the image */
+.bg-dark-bg { background-color: #0F0F0F !important; }
+.footer-light-text { color: rgba(255,255,255,0.72); }
+
+/* Header */
+.site-header { background: rgba(255,255,255,0.98); backdrop-filter: blur(6px); }
+.site-header .container { display:flex; align-items:center; gap:1rem; }
+
+/* Featured Tours */
+.featured-section { padding: 3rem 0; }
+.featured-grid { display:grid; grid-template-columns: repeat(1, minmax(0,1fr)); gap:1.25rem; }
+@media(min-width:768px){ .featured-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media(min-width:1024px){ .featured-grid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+.tour-card .card-body { padding: 1rem; }
+.tour-price { font-weight:800; color:#0F172A; }
+
+/* Popular Destinations */
+.popular-section { padding: 2.5rem 0; background: #F7FEFF; }
+.popular-grid { display:grid; grid-template-columns: repeat(2,1fr); gap:1rem; }
+@media(min-width:768px){ .popular-grid { grid-template-columns: repeat(4,1fr); } }
+.popular-thumb { height:10rem; object-fit:cover; border-radius:0.6rem; }
+
+/* Testimonials */
+.testimonials { padding: 3rem 0; background: linear-gradient(180deg,#FFFBF5 0%, #FFFFFF 100%); }
+.testimonial-card .name { font-weight:700; }
+
+/* CTA Section */
+.cta-hero { background: linear-gradient(180deg,#FFFBF5 0%, #FFF 100%); padding: 3.5rem; border-radius: 1rem; box-shadow: 0 10px 30px rgba(31,41,55,0.06); }
+
+/* Footer */
+.site-footer { padding: 4rem 0; background: #0B0B0B; color: rgba(255,255,255,0.9); }
+.site-footer a { color: rgba(255,255,255,0.85); }
+
+/* Small helpers for alignment used throughout */
+.centered { display:flex; align-items:center; justify-content:center; }
+.container { max-width: 1200px; margin: 0 auto; padding-left: 1rem; padding-right: 1rem; }
+
+
+

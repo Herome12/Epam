@@ -1,0 +1,245 @@
+{
+  "popularDestinations": [
+    { "img": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=1887&auto=format&fit=crop", "title": "Eiffel Tower", "tours": 356 },
+    { "img": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=2070&auto=format&fit=crop", "title": "Machu Picchu", "tours": 356 },
+    { "img": "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?q=80&w=2071&auto=format&fit=crop", "title": "Great Wall", "tours": 356 },
+    { "img": "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=2070&auto=format&fit=crop", "title": "Statue of Liberty", "tours": 356 },
+    { "img": "https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=2076&auto=format&fit=crop", "title": "Taj Mahal", "tours": 356 },
+    { "img": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1996&auto=format&fit=crop", "title": "Colosseum", "tours": 356 },
+    { "img": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2070&auto=format&fit=crop", "title": "Sydney Opera House", "tours": 356 },
+    { "img": "https://images.unsplash.com/photo-1491553895911-0055eca6402d?q=80&w=2070&auto=format&fit=crop", "title": "Christ the Redeemer", "tours": 356 }],
+  "featuredToursData": [
+    {
+      "img": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2070&auto=format&fit=crop",
+      "badge": "Top Rated",
+      "badgeColor": "bg-orange-500",
+      "title": "California Sunset/Twilight Boat Cruise",
+      "rating": 4.96,
+      "duration": "2 days 3 nights",
+      "groupSize": "4-6 guest",
+      "price": 48.25
+    },
+    {
+      "img": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2070&auto=format&fit=crop",
+      "badge": "Best Sale",
+      "badgeColor": "bg-green-500",
+      "title": "NYC: Food Tastings and Culture Tour",
+      "rating": 4.96,
+      "duration": "3 days 3 nights",
+      "groupSize": "4-6 guest",
+      "price": 17.32
+    },
+    {
+      "img": "https://images.unsplash.com/photo-1474044159687-1ee9f3a51722?q=80&w=2070&auto=format&fit=crop",
+      "badge": "25% OFF",
+      "badgeColor": "bg-red-500",
+      "title": "Grand Canyon Horseshoe Bend 2 days",
+      "rating": 4.96,
+      "duration": "7 days 6 nights",
+      "groupSize": "4-6 guest",
+      "price": 15.63
+    },
+    {
+      "img": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=2070&auto=format&fit=crop",
+      "badge": "Top Rated",
+      "badgeColor": "bg-orange-500",
+      "title": "Cinque Terre & Portovenere Boat Tour",
+      "rating": 4.98,
+      "duration": "1 day",
+      "groupSize": "2-8 guest",
+      "price": 120.50
+    },
+    {
+      "img": "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=2070&auto=format&fit=crop",
+      "badge": "Best Sale",
+      "badgeColor": "bg-green-500",
+      "title": "Swiss Alps Adventure: Jungfrau Region",
+      "rating": 4.95,
+      "duration": "4 days 3 nights",
+      "groupSize": "6-10 guest",
+      "price": 450.00
+    },
+    {
+      "img": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=2070&auto=format&fit=crop",
+      "badge": "25% OFF",
+      "badgeColor": "bg-red-500",
+      "title": "Paris Highlights: Eiffel & Louvre",
+      "rating": 4.91,
+      "duration": "2 days 1 night",
+      "groupSize": "2-4 guest",
+      "price": 210.75
+    },
+     {
+      "img": "https://images.unsplash.com/photo-1493246507139-91e8fad9978e?q=80&w=2070&auto=format&fit=crop",
+      "badge": "Top Rated",
+      "badgeColor": "bg-orange-500",
+      "title": "Kyoto, Japan: Temples & Culture",
+      "rating": 4.99,
+      "duration": "5 days 4 nights",
+      "groupSize": "2-6 guest",
+      "price": 600.00
+    },
+    {
+      "img": "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=2070&auto=format&fit=crop",
+      "badge": "Best Sale",
+      "badgeColor": "bg-green-500",
+      "title": "Santorini: Oia Sunset & Volcano Tour",
+      "rating": 4.97,
+      "duration": "1 day tour",
+      "groupSize": "4-12 guest",
+      "price": 95.00
+    },
+    {
+      "img": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=2070&auto=format&fit=crop",
+      "badge": "Luxury",
+      "badgeColor": "bg-purple-500",
+      "title": "Dubai: Desert Safari & Burj Khalifa",
+      "rating": 4.94,
+      "duration": "2 days 2 nights",
+      "groupSize": "2-5 guest",
+      "price": 350.00
+    }
+  ],
+  "limitedOffersData": [
+    {
+      "img": "https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=2070&auto=format&fit=crop",
+      "subtitle": "We Make Every Trips Special",
+      "title": ""
+    },
+    {
+      "img": "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=2070&auto=format&fit=crop",
+      "subtitle": "Limited Offers",
+      "title": "Buy 1, Get 1 Free Attractions"
+    },
+    {
+      "img": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2070&auto=format&fit=crop",
+      "subtitle": "Limited Offers",
+      "title": "Buy 1, Get 1 Free Attractions"
+    }
+  ],
+  "testimonialsData": [
+    {
+      "title": "The best booking system",
+      "text": "I've been using the hotel booking system for several years now, and it's become my go-to platform for planning my trips. The interface is user-friendly, and I appreciate the detailed information and real-time availability of hotels.",
+      "userAvatar": "https://i.pravatar.cc/150?img=1",
+      "userName": "Sara Mohamed",
+      "userLocation": "Jakarta"
+    },
+    {
+      "title": "The best booking system",
+      "text": "The interface is user-friendly, and I appreciate the detailed information and real-time availability of hotels. I've been using the hotel booking system for several years now, and it's become my go-to platform for planning my trips.",
+      "userAvatar": "https://i.pravatar.cc/150?img=2",
+      "userName": "Atend John",
+      "userLocation": "California"
+    },
+    {
+      "title": "The best booking system",
+      "text": "I've been using the hotel booking system for several years now, and it's become my go-to platform for planning my trips. The interface is user-friendly, and I appreciate the detailed information and real-time availability of hotels.",
+      "userAvatar": "https://i.pravatar.cc/150?img=3",
+      "userName": "Sara Mohamed",
+      "userLocation": "Jakarta"
+    },
+    {
+      "title": "An Unforgettable Journey",
+      "text": "From start to finish, our trip was perfectly organized. The accommodations were fantastic and the guides were incredibly knowledgeable. We couldn't have asked for a better experience. Highly recommended!",
+      "userAvatar": "https://i.pravatar.cc/150?img=4",
+      "userName": "Michael B.",
+      "userLocation": "New York"
+    }
+  ],
+  "newsData": [
+    {
+      "img": "https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=2070&auto=format&fit=crop",
+      "title": "Top 10 Hidden Gems to Visit in Europe",
+      "author": "Alex Johnson",
+      "date": "Oct 15, 2025",
+      "category": "Tips & Guides",
+      "content": "Discover breathtaking locations off the beaten path that most tourists miss. A must-read for any adventurer."
+    },
+    {
+      "img": "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=2070&auto=format&fit=crop",
+      "title": "How to Pack Light for a 2-Week Trip",
+      "author": "Samantha Lee",
+      "date": "Oct 12, 2025",
+      "category": "Travel Hacks",
+      "content": "Learn the art of minimalist packing without sacrificing style or essentials. Perfect for backpackers and frequent flyers."
+    },
+    {
+      "img": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2070&auto=format&fit=crop",
+      "title": "The Ultimate Foodie Tour of Southeast Asia",
+      "author": "David Chen",
+      "date": "Oct 10, 2025",
+      "category": "Food & Travel",
+      "content": "From street food stalls to fine dining, explore the vibrant culinary landscape of countries like Thailand, Vietnam, and Malaysia."
+    }
+  ],
+  "popularSpots": [
+    {
+      "img": "https://images.unsplash.com/photo-1523580494863-6f3031224c94?q=80&w=1000&auto=format&fit=crop",
+      "title": "Venice",
+      "tours": 346,
+      "activities": 248
+    },
+    {
+      "img": "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?q=80&w=1000&auto=format&fit=crop",
+      "title": "New York",
+      "tours": 306,
+      "activities": 268
+    },
+    {
+      "img": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1000&auto=format&fit=crop",
+      "title": "Amsterdam",
+      "tours": 346,
+      "activities": 248
+    },
+    {
+      "img": "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?q=80&w=1000&auto=format&fit=crop",
+      "title": "Budapest",
+      "tours": 356,
+      "activities": 268
+    },
+    {
+      "img": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=1000&auto=format&fit=crop",
+      "title": "Lisbon",
+      "tours": 296,
+      "activities": 248
+    },
+    {
+      "img": "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=1000&auto=format&fit=crop",
+      "title": "London",
+      "tours": 386,
+      "activities": 268
+    },
+    {
+      "img": "https://images.unsplash.com/photo-1559827260-dc66d52bef19?q=80&w=1000&auto=format&fit=crop",
+      "title": "Ottawa",
+      "tours": 316,
+      "activities": 248
+    },
+    {
+      "img": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=1000&auto=format&fit=crop",
+      "title": "Paris",
+      "tours": 356,
+      "activities": 268
+    }
+  ],
+  "faqData": [
+    {
+      "question": "How do I book a tour?",
+      "answer": "You can book a tour directly on our website. Simply find a tour you're interested in, select your desired date, and follow the checkout process. You can also call our support line for assistance."
+    },
+    {
+      "question": "What is your cancellation policy?",
+      "answer": "We offer free cancellation up to 14 days before the tour date. For cancellations made within 14 days, a 50% fee applies. No refunds are provided for cancellations within 48 hours of the tour."
+    },
+    {
+      "question": "Are flights and accommodations included?",
+      "answer": "Our standard tour packages typically include accommodations, guided tours, and some meals. Flights are usually not included unless specified in a special 'all-inclusive' package. Please check the details of each tour."
+    },
+    {
+      "question": "Do you offer travel insurance?",
+      "answer": "While we do not sell travel insurance directly, we highly recommend purchasing it. We have partnered with trusted insurance providers, and you can find links to their services on our booking confirmation page."
+    }
+  ]
+}
+

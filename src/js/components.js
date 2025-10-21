@@ -220,15 +220,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (!faqContainer) return;
         const faqData = siteData.faqData || [];
         faqContainer.innerHTML = faqData.map((item, index) => `
-            <div class="bg-white rounded-lg shadow-md">
-                <h2>
-                    <button type="button" class="faq-toggle flex items-center justify-between w-full p-6 font-semibold text-left text-gray-800" aria-expanded="${index === 0 ? 'true' : 'false'}">
-                        <span>${item.question}</span>
-                        <svg class="faq-icon w-6 h-6 transform ${index === 0 ? '' : 'rotate-180'} shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                    </button>
-                </h2>
-                <div class="faq-content ${index === 0 ? '' : 'hidden'} px-6 pb-6">
-                    <p class="text-gray-600">${item.answer}</p>
+            <div class="faq-item">
+                <button type="button" class="faq-toggle" aria-expanded="${index === 0 ? 'true' : 'false'}">
+                    <span>${item.question}</span>
+                    <svg class="faq-icon w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div class="faq-content ${index === 0 ? 'active' : ''}" style="${index === 0 ? 'max-height: 500px; padding: 0 1.5rem 1.5rem 1.5rem; opacity: 1;' : ''}">
+                    <p>${item.answer}</p>
                 </div>
             </div>
         `).join('');
@@ -292,6 +290,36 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
         });
     }
+
+    // ================== FAQ ACCORDION EVENT HANDLERS ==================
+    
+    // Setup FAQ Accordion Click Handlers
+    function setupFaqAccordion() {
+        const faqToggles = document.querySelectorAll('.faq-toggle');
+        
+        faqToggles.forEach((toggle, index) => {
+            toggle.addEventListener('click', () => {
+                const faqContent = toggle.nextElementSibling;
+                const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+                
+                // Close all other accordion items
+                faqToggles.forEach((otherToggle, otherIndex) => {
+                    if (otherIndex !== index) {
+                        const otherContent = otherToggle.nextElementSibling;
+                        otherToggle.setAttribute('aria-expanded', 'false');
+                        otherContent.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current item
+                toggle.setAttribute('aria-expanded', !isExpanded);
+                faqContent.classList.toggle('active');
+            });
+        });
+    }
+    
+    // Initialize FAQ accordion after rendering
+    setupFaqAccordion();
 
     // Mobile Menu Toggle
     const menuBtn = document.getElementById('menu-btn');
@@ -361,31 +389,159 @@ document.addEventListener('DOMContentLoaded', async () => {
         console.warn("Swiper components not found. Skipping slider initialization.");
     }
     
+    // ================== FORM VALIDATION ==================
+    
+    // Email validation regex pattern
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    
+    // Function to validate email
+    function validateEmail(email) {
+        return emailRegex.test(email);
+    }
+    
+    // Function to show form error
+    function showFormError(input, message) {
+        input.classList.add('border-red-500', 'ring-red-500');
+        input.classList.remove('border-green-500', 'ring-green-500');
+        
+        let errorEl = input.nextElementSibling;
+        if (!errorEl || !errorEl.classList.contains('error-message')) {
+            errorEl = document.createElement('p');
+            errorEl.className = 'error-message text-red-500 text-sm mt-1';
+            input.parentElement.appendChild(errorEl);
+        }
+        errorEl.textContent = message;
+        errorEl.style.display = 'block';
+    }
+    
+    // Function to show form success
+    function showFormSuccess(input, message) {
+        input.classList.remove('border-red-500', 'ring-red-500');
+        input.classList.add('border-green-500', 'ring-green-500');
+        
+        let errorEl = input.nextElementSibling;
+        if (errorEl && errorEl.classList.contains('error-message')) {
+            errorEl.style.display = 'none';
+        }
+    }
+    
+    // Function to clear form
+    function clearFormErrors(form) {
+        form.querySelectorAll('input, textarea').forEach(input => {
+            input.classList.remove('border-red-500', 'ring-red-500', 'border-green-500', 'ring-green-500');
+        });
+        form.querySelectorAll('.error-message').forEach(el => {
+            el.style.display = 'none';
+        });
+    }
+    
     // Newsletter Form Validation
     const newsletterForm = document.getElementById('newsletter-form');
     if (newsletterForm) {
+        const newsletterEmail = document.getElementById('newsletter-email');
+        const newsletterMessage = document.getElementById('newsletter-message');
+        
+        // Real-time validation on input
+        newsletterEmail.addEventListener('blur', (e) => {
+            const email = e.target.value.trim();
+            if (email === '') {
+                showFormError(e.target, 'Email is required');
+            } else if (!validateEmail(email)) {
+                showFormError(e.target, 'Please enter a valid email address');
+            } else {
+                showFormSuccess(e.target, '');
+            }
+        });
+        
+        // Submit handler
         newsletterForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const newsletterEmail = document.getElementById('newsletter-email');
-            const newsletterMessage = document.getElementById('newsletter-message');
-            const email = newsletterEmail.value;
             
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const email = newsletterEmail.value.trim();
             
-            if (emailRegex.test(email)) {
-                newsletterMessage.textContent = 'Success! Thank you for subscribing.';
-                newsletterMessage.classList.remove('text-red-500');
-                newsletterMessage.classList.add('text-green-500');
-                newsletterEmail.value = '';
-            } else {
-                newsletterMessage.textContent = 'Please enter a valid email address.';
-                newsletterMessage.classList.remove('text-green-500');
-                newsletterMessage.classList.add('text-red-500');
+            // Validation
+            if (!email) {
+                showFormError(newsletterEmail, 'Email is required');
+                return;
             }
-
+            
+            if (!validateEmail(email)) {
+                showFormError(newsletterEmail, 'Please enter a valid email address');
+                return;
+            }
+            
+            // Success
+            showFormSuccess(newsletterEmail, '');
+            newsletterMessage.innerHTML = '<span class="text-green-500">✅ Success! Thank you for subscribing.</span>';
+            newsletterMessage.style.display = 'block';
+            newsletterForm.reset();
+            
             setTimeout(() => {
-                newsletterMessage.textContent = '';
-            }, 3000);
+                newsletterMessage.style.display = 'none';
+            }, 4000);
+        });
+    }
+    
+    // Booking Form Validation
+    const bookingForm = document.querySelector('.heroSlider ~ .absolute form') || document.querySelector('form[id*="booking"]');
+    if (bookingForm) {
+        const locationInput = document.getElementById('location');
+        const checkInInput = document.getElementById('check-in');
+        
+        // Real-time validation
+        if (locationInput) {
+            locationInput.addEventListener('blur', (e) => {
+                if (e.target.value.trim() === '') {
+                    showFormError(e.target, 'Location is required');
+                } else {
+                    showFormSuccess(e.target, '');
+                }
+            });
+        }
+        
+        if (checkInInput) {
+            checkInInput.addEventListener('blur', (e) => {
+                if (e.target.value.trim() === '') {
+                    showFormError(e.target, 'Check-in date is required');
+                } else {
+                    showFormSuccess(e.target, '');
+                }
+            });
+        }
+        
+        // Submit handler
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            let isValid = true;
+            const location = locationInput?.value.trim();
+            const checkIn = checkInInput?.value.trim();
+            
+            // Clear previous errors
+            clearFormErrors(bookingForm);
+            
+            // Validate fields
+            if (!location) {
+                showFormError(locationInput, 'Location is required');
+                isValid = false;
+            }
+            
+            if (!checkIn) {
+                showFormError(checkInInput, 'Check-in date is required');
+                isValid = false;
+            }
+            
+            if (isValid) {
+                // Show success message
+                const successMsg = document.createElement('div');
+                successMsg.className = 'bg-green-100 text-green-700 p-3 rounded mb-4 flex items-center';
+                successMsg.innerHTML = '<span style="margin-right: 8px;">✅</span> Booking search initiated!';
+                bookingForm.prepend(successMsg);
+                
+                setTimeout(() => {
+                    successMsg.remove();
+                }, 3000);
+            }
         });
     }
 
@@ -405,16 +561,111 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
-    // Search Functionality
+    // ================== SEARCH FUNCTIONALITY ==================
+    
+    // Global search function that filters multiple data sources
+    function performGlobalSearch(query) {
+        if (!query || query.trim() === '') {
+            // Reset to show all content
+            renderTours();
+            renderNews(allNewsData);
+            renderPopularDestinations();
+            renderPopularSpots();
+            return;
+        }
+        
+        const lowerQuery = query.toLowerCase();
+        
+        // Filter tours
+        const filteredTours = allToursData.filter(tour => 
+            tour.title.toLowerCase().includes(lowerQuery) ||
+            tour.badge.toLowerCase().includes(lowerQuery)
+        );
+        
+        // Filter news
+        const filteredNews = allNewsData.filter(news => 
+            news.title.toLowerCase().includes(lowerQuery) ||
+            news.content.toLowerCase().includes(lowerQuery) ||
+            news.author.toLowerCase().includes(lowerQuery) ||
+            news.category.toLowerCase().includes(lowerQuery)
+        );
+        
+        // Filter destinations
+        const filteredDestinations = siteData.popularDestinations.filter(dest =>
+            dest.title.toLowerCase().includes(lowerQuery)
+        );
+        
+        // Filter spots
+        const filteredSpots = siteData.popularSpots.filter(spot =>
+            spot.title.toLowerCase().includes(lowerQuery)
+        );
+        
+        // Render filtered results
+        if (filteredTours.length > 0) {
+            renderFilteredTours(filteredTours);
+        } else {
+            const toursContainer = document.getElementById('featured-tours-container');
+            if (toursContainer) {
+                toursContainer.innerHTML = '<p class="col-span-full text-center text-gray-500 py-8">No tours found matching "' + query + '"</p>';
+            }
+        }
+        
+        if (filteredNews.length > 0) {
+            renderNews(filteredNews);
+        } else {
+            const newsContainer = document.getElementById('news-container');
+            if (newsContainer) {
+                newsContainer.innerHTML = '<p class="col-span-full text-center text-gray-500 py-8">No articles found matching "' + query + '"</p>';
+            }
+        }
+    }
+    
+    // Function to render filtered tours
+    function renderFilteredTours(tours) {
+        const toursContainer = document.getElementById('featured-tours-container');
+        if (!toursContainer) return;
+        
+        toursContainer.innerHTML = tours.map(tour => {
+            const randomReviews = Math.floor(Math.random() * (1000 - 200 + 1)) + 200;
+            
+            return `
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden group">
+                <div class="relative">
+                    <img src="${tour.img}" alt="${tour.title}" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
+                    <div class="absolute top-4 left-4 ${tour.badgeColor} text-white text-xs font-semibold px-3 py-1 rounded-full">${tour.badge}</div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-2 group-hover:text-primary-yellow transition">${tour.title}</h3>
+                    <div class="flex items-center justify-between mb-4 text-sm text-gray-500">
+                        <div class="flex items-center space-x-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            <span>${tour.duration}</span>
+                        </div>
+                        <div class="flex items-center space-x-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-2a6 6 0 0112 0v2zm0 0h6v-2a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                            <span>${tour.groupSize}</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="flex items-center text-yellow-400 mb-1">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                <span class="ml-1 text-sm font-semibold text-gray-700">${tour.rating}</span>
+                            </div>
+                            <p class="text-xs text-gray-500">(${randomReviews} reviews)</p>
+                        </div>
+                        <p class="text-lg font-bold text-primary-yellow">$${tour.price.toFixed(2)}</p>
+                    </div>
+                </div>
+            </div>
+            `;
+        }).join('');
+    }
+    
+    // Search input handler
     if (searchInput) {
         searchInput.addEventListener('input', (e) => {
-            const searchTerm = e.target.value.toLowerCase();
-            const filteredNews = allNewsData.filter(post => 
-                post.title.toLowerCase().includes(searchTerm) ||
-                post.content.toLowerCase().includes(searchTerm) ||
-                post.author.toLowerCase().includes(searchTerm)
-            );
-            renderNews(filteredNews);
+            performGlobalSearch(e.target.value);
         });
     }
 });
